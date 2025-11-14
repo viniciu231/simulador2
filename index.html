@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simulado 2</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        background: #fff;
+        padding: 20px;
+        max-width: 700px;
+        width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #0003;
+    }
+
+    .question {
+        font-size: 18px;
+        margin-bottom: 20px;
+        white-space: pre-line;
+    }
+
+    .option {
+        padding: 12px;
+        border: 2px solid #ccc;
+        border-radius: 8px;
+        margin: 10px 0;
+        cursor: pointer;
+    }
+
+    .correct {
+        background: #eafaf1;
+        border-color: #27ae60 !important;
+    }
+
+    .wrong {
+        background: #fdecea;
+        border-color: #c0392b !important;
+    }
+
+    button {
+        padding: 12px 20px;
+        font-size: 16px;
+        border: none;
+        background: #3498db;
+        color: #fff;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background: #2980b9;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+    <div id="quiz-area"></div>
+</div>
+
+<script>
+const perguntas = [
+    {
+        enunciado: `QUESTÃO 01
+
+A energia elétrica produzida em usinas hidrelétricas é resultado de transformações sucessivas.
+Segundo a Lei de Faraday:
+
+A) O movimento da turbina aquece os condutores, produzindo corrente.
+B) O campo elétrico das pás da turbina induz tensão nos enrolamentos.
+C) A variação do fluxo magnético no interior do gerador induz tensão elétrica.
+D) A energia potencial da água vira corrente contínua diretamente.`,
+        alternativas: [
+            "O movimento da turbina aquece os condutores.",
+            "O campo elétrico das pás da turbina induz tensão.",
+            "A variação do fluxo magnético induz tensão elétrica.",
+            "Energia potencial vira corrente contínua diretamente."
+        ],
+        correta: 2
+    },
+    {
+        enunciado: `QUESTÃO 02
+
+Por que se eleva a tensão após a geração?
+
+A) Aumentar a frequência da corrente.
+B) Reduzir a corrente e diminuir perdas por efeito Joule.
+C) Melhorar potência aparente.
+D) Diminuir energia ativa transmitida.`,
+        alternativas: [
+            "Aumentar a frequência da corrente.",
+            "Reduzir a corrente e diminuir perdas por efeito Joule.",
+            "Melhorar potência aparente.",
+            "Diminuir energia ativa transmitida."
+        ],
+        correta: 1
+    },
+    {
+        enunciado: `QUESTÃO 03
+
+O efeito pelicular (efeito de pele):
+
+A) Distribui corrente uniformemente.
+B) Faz corrente concentrar-se na superfície, aumentando resistência.
+C) Impede uso de cabos de alumínio.
+D) Reduz necessidade de transmitir em alta tensão.`,
+        alternativas: [
+            "Distribui corrente uniformemente.",
+            "Corrente concentra-se na superfície, aumentando resistência.",
+            "Impede uso de alumínio.",
+            "Reduz necessidade de alta tensão."
+        ],
+        correta: 1
+    },
+    {
+        enunciado: `QUESTÃO 04
+
+Função das subestações de distribuição:
+
+A) Elevar tensão para redes urbanas.
+B) Rebaixar tensão da transmissão para distribuição.
+C) Corrigir frequência de 60 Hz para 50 Hz.
+D) Converter CA para CC.`,
+        alternativas: [
+            "Elevar tensão para redes urbanas.",
+            "Rebaixar tensão para distribuição.",
+            "Corrigir frequência para 50 Hz.",
+            "Converter CA para CC."
+        ],
+        correta: 1
+    },
+    {
+        enunciado: `QUESTÃO 05
+
+Rede primária e secundária:
+
+A) Primária opera em baixa tensão.
+B) Secundária opera em média tensão industrial.
+C) Primária opera em média tensão e alimenta transformadores.
+D) Secundária opera em alta tensão.`,
+        alternativas: [
+            "Primária opera em baixa tensão.",
+            "Secundária opera em média tensão.",
+            "Primária opera em média tensão e alimenta transformadores.",
+            "Secundária opera em alta tensão."
+        ],
+        correta: 2
+    },
+    {
+        enunciado: `QUESTÃO 06
+
+Dados: Rede X = 34,5/19,9 kV — Rede Y = 13,8/7,97 kV
+Assinale a INCORRETA:
+
+A) Há dois níveis por causa das tensões fase e linha.
+B) Maior valor é tensão de linha; menor é de fase.
+C) Menor valor é RMS; maior é pico.
+D) São sistemas com neutro; em triângulo só há tensão de linha.`,
+        alternativas: [
+            "Dois níveis devido fase e linha.",
+            "Maior é linha, menor é fase.",
+            "Menor é RMS, maior é pico.",
+            "Sistemas com neutro; triângulo só linha."
+        ],
+        correta: 2
+    },
+    {
+        enunciado: `QUESTÃO 07
+
+Classificação das tensões:
+
+127 V  
+380 V  
+13,8 kV  
+34,5 kV  
+69 kV  
+230 kV
+
+A) BT: 127 e 380 / MT: 13,8 e 34,5 / AT: 69 e 230
+B) BT: 13,8 e 34,5 / MT: 69 e 230 / AT: 127 e 380
+C) BT: 69 e 230 / MT: 13,8 e 34,5 / AT: 127 e 380
+D) BT: 127 e 380 / MT: 69 e 230 / AT: 13,8 e 34,5`,
+        alternativas: [
+            "BT 127/380, MT 13,8/34,5, AT 69/230",
+            "BT 13,8/34,5, MT 69/230, AT 127/380",
+            "BT 69/230, MT 13,8/34,5, AT 127/380",
+            "BT 127/380, MT 69/230, AT 13,8/34,5"
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 08
+
+Condutores:
+
+A) CAA tem alma de aço e maior resistência mecânica.
+B) CA é ideal para subterrâneo.
+C) CAA tem maior resistência elétrica.
+D) CA é melhor para vãos longos.`,
+        alternativas: [
+            "CAA tem alma de aço e maior resistência mecânica.",
+            "CA é ideal para subterrâneo.",
+            "CAA tem maior resistência elétrica.",
+            "CA é melhor para vãos longos."
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 09
+
+MCM e AWG:
+
+A) Medem área da seção do cabo.
+B) Medem apenas diâmetro.
+C) AWG só em alta tensão; MCM só em baixa.
+D) Não são importantes para escolha do cabo.`,
+        alternativas: [
+            "Indicam área da seção do cabo.",
+            "Indicam apenas diâmetro.",
+            "AWG só em alta tensão.",
+            "Não são importantes."
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 10
+
+Condutores isolados / CA / CAA:
+
+I – Isolados são indicados para subterrâneo e entradas.
+II – CAA tem maior resistência mecânica.
+III – Tracking ocorre por degradação do isolamento.
+
+A) Apenas I e II
+B) Apenas I e III
+C) Apenas II e III
+D) Todas corretas`,
+        alternativas: [
+            "Apenas I e II",
+            "Apenas I e III",
+            "Apenas II e III",
+            "Todas corretas"
+        ],
+        correta: 3
+    },
+    {
+        enunciado: `QUESTÃO 11
+
+Flecha e ancoragem:
+
+I – Flecha é o desvio vertical natural do cabo.
+II – Pontos de ancoragem seguram condutor em trechos críticos.
+III – Quanto menor a flecha, maior tração; logo deve-se aumentar ao máximo.
+
+A) I e II corretas
+B) I e III corretas
+C) II e III corretas
+D) Todas corretas`,
+        alternativas: [
+            "I e II corretas",
+            "I e III corretas",
+            "II e III corretas",
+            "Todas corretas"
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 12
+
+Proteções:
+
+A) Sobrecorrente: fusível/disjuntor — Sobretensão: para-raios/DPS.
+B) Sobrecorrente: chave fusível — Sobretensão: disjuntor.
+C) Sobrecorrente: DPS — Sobretensão: disjuntor.
+D) Sobrecorrente: para-raios — Sobretensão: fusível.`,
+        alternativas: [
+            "Sobrecorrente: fusível, disjuntor — Sobretensão: para-raios, DPS",
+            "Sobrecorrente: chave fusível — Sobretensão: disjuntor",
+            "Sobrecorrente: DPS — Sobretensão: disjuntor",
+            "Sobrecorrente: para-raios — Sobretensão: fusível"
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 13
+
+Chave fusível:
+
+A) Protege apenas baixa tensão.
+B) Abre/fecha manual mas não protege.
+C) Secciona e protege contra sobrecorrente.
+D) Apenas mede corrente.`,
+        alternativas: [
+            "Protege apenas baixa tensão.",
+            "Abre/fecha mas não protege.",
+            "Secciona e protege contra sobrecorrente.",
+            "Apenas mede corrente."
+        ],
+        correta: 2
+    },
+    {
+        enunciado: `QUESTÃO 14
+
+Elo fusível:
+
+A) Rápido → protege equipamentos sensíveis; lento → motores.
+B) Todos têm mesmo tempo de atuação.
+C) Não protege contra sobrecorrente.
+D) Só mede corrente.`,
+        alternativas: [
+            "Rápido protege sensíveis; lento para motores.",
+            "Todos iguais.",
+            "Não protege contra sobrecorrente.",
+            "Só mede corrente."
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 15
+
+Chave fusível repetidora:
+
+A) Faz até 3 tentativas; só abre se falha persistir.
+B) Atua igual em todas as falhas.
+C) Só um acionamento.
+D) Substitui todos os outros dispositivos.`,
+        alternativas: [
+            "Faz até 3 tentativas; só abre se persistir.",
+            "Atua igual em todas as falhas.",
+            "Só um acionamento.",
+            "Substitui todos os dispositivos."
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 16
+
+Proteção de retaguarda:
+
+A) Todos atuam simultaneamente.
+B) Substitui proteção primária.
+C) Atua apenas se a primária falhar.
+D) Só existe em redes subterrâneas.`,
+        alternativas: [
+            "Todos atuam simultaneamente.",
+            "Substitui proteção primária.",
+            "Atua apenas se primária falhar.",
+            "Só existe em subterrâneas."
+        ],
+        correta: 2
+    },
+    {
+        enunciado: `QUESTÃO 17
+
+Religadores:
+
+A) Até 4 tentativas; podem ser automáticos ou remotos.
+B) Funcionam apenas como disjuntores manuais.
+C) Substituem totalmente fusíveis.
+D) Só atuam contra sobretensão.`,
+        alternativas: [
+            "Até 4 tentativas; automáticos/remotos.",
+            "Apenas disjuntores manuais.",
+            "Substituem fusíveis.",
+            "Só atuam contra sobretensão."
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 18 — INCORRETA
+
+Para-raios com desligador automático:
+
+A) Desativa para-raios em defeito franco.
+B) Funciona como espoleta.
+C) Cabo de terra forma flecha para efeito de mola.
+D) Abre e fecha a cada descarga.`,
+        alternativas: [
+            "Desativa para-raios em defeito.",
+            "Funciona como espoleta.",
+            "Cabo faz efeito mola.",
+            "Abre e fecha a cada descarga."
+        ],
+        correta: 3
+    },
+    {
+        enunciado: `QUESTÃO 19
+
+ND 3.1 — Para-raios:
+
+A) Devem ser instalados em todo transformador (2 monofásico, 3 trifásico).
+B) Apenas zona rural.
+C) Não podem ser instalados.
+D) Só se houver incidente anterior.`,
+        alternativas: [
+            "Devem ser instalados em todo transformador.",
+            "Apenas zona rural.",
+            "Não podem ser instalados.",
+            "Só após incidente."
+        ],
+        correta: 0
+    },
+    {
+        enunciado: `QUESTÃO 20
+
+Reguladores de tensão:
+
+A) Só em baixa tensão.
+B) Mantêm tensão dentro dos limites; usados em MT.
+C) Substituem transformadores.
+D) Aumentam permanentemente a tensão.`,
+        alternativas: [
+            "Só em baixa tensão.",
+            "Mantêm tensão dentro dos limites; usados em MT.",
+            "Substituem transformadores.",
+            "Aumentam permanentemente tensão."
+        ],
+        correta: 1
+    }
+];
+
+let indice = 0;
+
+function carregarPergunta() {
+    const area = document.getElementById("quiz-area");
+    const q = perguntas[indice];
+
+    let html = `<div class='question'><strong>${q.enunciado}</strong></div>`;
+
+    q.alternativas.forEach((alt, i) => {
+        html += `<div class='option' onclick='verificar(${i}, this)'>${alt}</div>`;
+    });
+
+    area.innerHTML = html;
+}
+
+function verificar(sel, elemento) {
+    const correta = perguntas[indice].correta;
+
+    const opcoes = document.querySelectorAll('.option');
+    opcoes.forEach(o => o.style.pointerEvents = "none");
+
+    if (sel === correta) {
+        elemento.classList.add("correct");
+    } else {
+        elemento.classList.add("wrong");
+        opcoes[correta].classList.add("correct");
+    }
+
+    const area = document.getElementById("quiz-area");
+    area.innerHTML += `<button onclick="proxima()">Próximo</button>`;
+}
+
+function proxima() {
+    indice++;
+    if (indice < perguntas.length) carregarPergunta();
+    else document.getElementById("quiz-area").innerHTML = "<h2>Simulado Finalizado!</h2>";
+}
+
+carregarPergunta();
+</script>
+
+</body>
+</html>
